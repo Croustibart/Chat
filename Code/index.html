@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Félinopédia — L'art d'être chat</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+ 
+<!-- ===================== NAVIGATION ===================== -->
+<nav>
+  <div class="nav-logo">Félin<span>opédia</span></div>
+  <div class="nav-links">
+    <a href="#shame">Galerie</a>
+    <a href="#races">Races</a>
+    <a href="#compare">Comparer</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#facts">Chiffres</a>
+    <input class="nav-search" id="navSearch" placeholder="Rechercher..."
+      oninput="document.getElementById('mainSearch').value=this.value; filterCats()">
+  </div>
+</nav>
+ 
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <span class="hero-tag">Encyclopédie féline</span>
+  <h1 class="hero-title">L'art<br>d'être <em>chat</em></h1>
+  <p class="hero-desc">Explorez les races les plus fascinantes de la planète. Caractères, origines, anecdotes — tout ce que vous n'osiez pas demander à votre vétérinaire.</p>
+  <div class="hero-stats">
+    <div><span class="stat-n" id="cnt">12</span><span class="stat-l">races</span></div>
+    <div><span class="stat-n">4</span><span class="stat-l">continents</span></div>
+    <div><span class="stat-n">~700M</span><span class="stat-l">chats dans le monde</span></div>
+  </div>
+</section>
+ 
+<!-- ===================== HALL OF SHAME ===================== -->
+<!--
+  PHOTOS DU HALL OF SHAME (vos 4 photos + 4 nouvelles)
+  Remplacez les src="photos/..." par le chemin de vos images.
+  Les 4 premières sont vos photos existantes.
+  Les #05 à #08 sont vides — ajoutez vos nouvelles photos ici.
+-->
+<section class="shame-section" id="shame">
+  <div class="section-header">
+    <span class="section-title">Hall of <em>Shame</em></span>
+    <span class="section-sub">Portraits non retouchés</span>
+  </div>
+  <div class="shame-row">
+    <!-- Vos 4 photos existantes -->
+    <div class="shame-item"><span class="shame-badge">#01</span>
+      <img src="photos/yeux bleus.webp" alt="Chat 1">
+    </div>
+    <div class="shame-item"><span class="shame-badge">#02</span>
+      <img src="photos/Dobby.webp" alt="Chat 2">
+    </div>
+    <div class="shame-item"><span class="shame-badge">#03</span>
+      <img src="photos/Peur 2.webp" alt="Chat 3">
+    </div>
+    <div class="shame-item"><span class="shame-badge">#04</span>
+      <img src="photos/Peur.webp" alt="Chat 4">
+    </div>
+    <!-- 4 nouvelles photos à ajouter — remplacez PHOTO_5.jpg etc. par vos vrais fichiers -->
+    <div class="shame-item"><span class="shame-badge">#05</span>
+      <img src="photos/Gros plan.jpeg" alt="Chat 5">
+    </div>
+    <div class="shame-item"><span class="shame-badge">#06</span>
+      <img src="photos/Hagrid.jpeg" alt="Chat 6">
+    </div>
+    <div class="shame-item"><span class="shame-badge">#07</span>
+      <img src="photos/Ceins.jpeg" alt="Chat 7">
+    </div>
+    <div class="shame-item"><span class="shame-badge">#08</span>
+      <img src="photos/some-people-think-hes-ugly-but-i-think-hes-the-most-v0-15bvki0fieag1.png.webp" alt="Chat 8">
+    </div>
+  </div>
+</section>
+ 
+<!-- ===================== GALERIE FEATURED ===================== -->
+<!--
+  GALERIE ÉDITORIALE — 5 photos dans une grille asymétrique
+  La première (FEATURED_1) est grande (occupe 2 colonnes).
+  Les 4 suivantes sont carrées.
+  Remplacez FEATURED_1.jpg à FEATURED_5.jpg par vos photos.
+-->
+<section class="featured-section" id="featured">
+  <div class="section-header">
+    <span class="section-title">Portraits</span>
+    <span class="section-sub">Sélection éditoriale</span>
+  </div>
+  <div class="featured-grid">
+    <div class="feat-item">
+      <img src="photos/Burrito.jpg" alt="Photo principale">
+      <span class="feat-label">À la une</span>
+    </div>
+    <div class="feat-item"><img src="photos/COca.jpg" alt="Portrait 2"></div>
+    <div class="feat-item"><img src="photos/Karaté kid.jpg" alt="Portrait 3"></div>
+    <div class="feat-item"><img src="photos/O,5.jpg" alt="Portrait 4"></div>
+    <div class="feat-item"><img src="photos/Ancelloti.webp" alt="Portrait 5"></div>
+  </div>
+</section>
+ 
+<!-- ===================== MOOD STRIP ===================== -->
+<!--
+  BANDE "HUMEURS" — 8 photos défilantes horizontalement
+  Changez le src="photos/MOOD_X.jpg" et le texte dans .mood-tag
+  Vous pouvez changer les étiquettes : Curieux, Endormi, En colère...
+-->
+<section class="mood-section" id="moods">
+  <div class="section-header">
+    <span class="section-title">Humeurs</span>
+    <span class="section-sub">Scroll →</span>
+  </div>
+  <div class="mood-strip">
+    <div class="mood-item"><img src="photos/Curieux.jpg.webp" alt=""><span class="mood-tag">Curieux</span></div>
+    <div class="mood-item"><img src="photos/Dodo chat.jpg" alt=""><span class="mood-tag">Endormi</span></div>
+    <div class="mood-item"><img src="photos/Colère.jpg" alt=""><span class="mood-tag">En colère</span></div>
+    <div class="mood-item"><img src="photos/Chat foot.jpg" alt=""><span class="mood-tag">Joueur</span></div>
+    <div class="mood-item"><img src="photos/chat majestueux.jpg" alt=""><span class="mood-tag">Majestueux</span></div>
+    <div class="mood-item"><img src="photos/chat surpris.webp" alt=""><span class="mood-tag">Surpris</span></div>
+    <div class="mood-item"><img src="photos/chat dédaigneux.jpg" alt=""><span class="mood-tag">Dédaigneux</span></div>
+    <div class="mood-item"><img src="photos/chat affectueux.jpeg" alt=""><span class="mood-tag">Affectueux</span></div>
+  </div>
+</section>
+ 
+<!-- ===================== RECHERCHE & FILTRES ===================== -->
+<section class="races-section" id="races">
+  <div class="search-bar">
+    <div class="search-wrap">
+      <input class="search-input" id="mainSearch" placeholder="Rechercher une race..." oninput="filterCats()">
+      <div class="filters">
+        <button class="filter-btn on" onclick="setFilter('all', this)">Tous</button>
+        <button class="filter-btn" onclick="setFilter('calm', this)">Calme</button>
+        <button class="filter-btn" onclick="setFilter('playful', this)">Joueur</button>
+        <button class="filter-btn" onclick="setFilter('social', this)">Social</button>
+        <button class="filter-btn" onclick="setFilter('independent', this)">Indépendant</button>
+        <button class="filter-btn" onclick="setFilter('vocal', this)">Vocal</button>
+      </div>
+    </div>
+  </div>
+  <div class="races-header">
+    <span class="races-title">Races</span>
+    <span class="races-count" id="visibleCount">12 races</span>
+  </div>
+  <div class="grid" id="catGrid"></div>
+  <p class="no-results" id="noResults">Aucune race trouvée.</p>
+</section>
+ 
+<!-- ===================== COMPARATEUR ===================== -->
+<section class="compare-section" id="compare">
+  <div class="section-header">
+    <span class="section-title">Comparer</span>
+    <span class="section-sub">Deux races face à face</span>
+  </div>
+  <div class="compare-grid">
+    <div class="compare-col">
+      <!-- Menu déroulant gauche — rempli automatiquement par JS -->
+      <select class="compare-select" id="cmpA" onchange="renderCompare()"></select>
+      <div id="cmpAContent"></div>
+    </div>
+    <div class="compare-col">
+      <!-- Menu déroulant droit — rempli automatiquement par JS -->
+      <select class="compare-select" id="cmpB" onchange="renderCompare()"></select>
+      <div id="cmpBContent"></div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ===================== QUIZ ===================== -->
+<!--
+  QUIZ — 8 questions. Pour modifier une question ou une réponse,
+  cherchez le tableau "questions" dans le JS ci-dessous.
+  "ans" est l'index (0,1,2,3) de la bonne réponse dans "opts".
+-->
+<section class="quiz-section" id="quiz">
+  <div class="section-header">
+    <span class="section-title">Quiz félin</span>
+    <span class="section-sub">Testez vos connaissances</span>
+  </div>
+  <div class="quiz-box">
+    <div class="quiz-score" id="quizScore">0 / 0</div>
+    <div class="quiz-q" id="quizQ"></div>
+    <div class="quiz-options" id="quizOpts"></div>
+    <div class="quiz-result" id="quizResult"></div>
+    <button class="quiz-next" id="quizNext" onclick="nextQuestion()">Question suivante →</button>
+  </div>
+</section>
+ 
+<!-- ===================== CHIFFRES ===================== -->
+<section class="facts-section" id="facts">
+  <div class="facts-header">
+    <span class="section-title">En chiffres</span>
+  </div>
+  <div class="facts-grid">
+    <div class="fact-card"><span class="fact-num">12–15</span><p class="fact-text">Années d'espérance de vie moyenne. Les chats d'intérieur vivent généralement plus longtemps.</p></div>
+    <div class="fact-card"><span class="fact-num">32</span><p class="fact-text">Muscles dans chaque oreille, permettant une rotation à 180 degrés.</p></div>
+    <div class="fact-card"><span class="fact-num">48km/h</span><p class="fact-text">Vitesse de pointe sur courte distance — plus vite qu'Usain Bolt.</p></div>
+    <div class="fact-card"><span class="fact-num">26Hz</span><p class="fact-text">Fréquence du ronronnement, qui favoriserait la guérison osseuse.</p></div>
+    <div class="fact-card"><span class="fact-num">9 500</span><p class="fact-text">Ans d'histoire partagée avec l'humain depuis le Proche-Orient.</p></div>
+    <div class="fact-card"><span class="fact-num">244</span><p class="fact-text">Races reconnues par les associations félines mondiales en 2024.</p></div>
+  </div>
+</section>
+ 
+<!-- ===================== TIMELINE ===================== -->
+<section class="timeline" id="timeline">
+  <div class="timeline-header">
+    <span class="section-title">Histoire</span>
+  </div>
+  <div class="tl-item"><div class="tl-year">−7500</div><div class="tl-content"><h4>Premières domestications</h4><p>Chypre — cohabitation volontaire liée au stockage de céréales.</p></div></div>
+  <div class="tl-item"><div class="tl-year">−3000</div><div class="tl-content"><h4>Égypte — divinisation</h4><p>La déesse Bastet. Tuer un chat est passible de mort.</p></div></div>
+  <div class="tl-item"><div class="tl-year">1000</div><div class="tl-content"><h4>Europe — persécution</h4><p>Association avec la sorcellerie. Effondrement des populations félines.</p></div></div>
+  <div class="tl-item"><div class="tl-year">1871</div><div class="tl-content"><h4>Londres — première exposition</h4><p>Harrison Weir au Crystal Palace. La notion de "race" émerge.</p></div></div>
+  <div class="tl-item"><div class="tl-year">2006</div><div class="tl-content"><h4>Génomique — séquençage complet</h4><p>95,6% de proximité génétique avec le tigre révélée.</p></div></div>
+</section>
+ 
+<!-- Bouton retour en haut -->
+<button class="btt" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+ 
+<!-- ===================== JAVASCRIPT ===================== -->
+<script>
+ 
+  /* -------------------------------------------------------
+     DONNÉES DES RACES
+     Pour ajouter une race : copiez un objet et adaptez.
+     tags disponibles : 'calm','playful','social','independent','vocal','gentle'
+     traits : valeur de 1 à 5
+  ------------------------------------------------------- */
+  const cats = [
+    {
+      id: 'maine-coon', emoji: '🐱', breed: 'Maine Coon', origin: 'États-Unis',
+      tags: ['playful', 'social', 'gentle'],
+      traits: { Affection: 5, Énergie: 4, Intelligence: 5, Entretien: 4 },
+      desc: "Le géant doux d'Amérique du Nord. Peut atteindre 9 kg, fourrure triple épaisseur.",
+      fun: "Minaule avec un trille caractéristique, comme s'il chantait.",
+      sante: "Prédisposé à la cardiomyopathie hypertrophique.",
+      ideal: "Familles, grands espaces, propriétaires expérimentés."
+    },
+    {
+      id: 'siamois', emoji: '😾', breed: 'Siamois', origin: 'Thaïlande',
+      tags: ['vocal', 'social', 'playful'],
+      traits: { Affection: 5, Énergie: 4, Intelligence: 5, Entretien: 2 },
+      desc: "Patron colorpoint dû à une mutation thermosensible de la mélanine.",
+      fun: "Gardiens de temple des rois siamois.",
+      sante: "Sensible aux maladies respiratoires.",
+      ideal: "Propriétaires présents, appartements."
+    },
+    {
+      id: 'persan', emoji: '😼', breed: 'Persan', origin: 'Iran / Perse',
+      tags: ['calm', 'gentle', 'independent'],
+      traits: { Affection: 4, Énergie: 1, Intelligence: 3, Entretien: 5 },
+      desc: "L'aristocrate du monde félin, brachycéphale depuis le 17e siècle.",
+      fun: "Introduit en Europe par Pietro della Valle en 1626.",
+      sante: "Problèmes respiratoires, polykystose rénale.",
+      ideal: "Intérieurs calmes, propriétaires méticuleux."
+    },
+    {
+      id: 'bengal', emoji: '🐆', breed: 'Bengal', origin: 'États-Unis',
+      tags: ['playful', 'vocal', 'independent'],
+      traits: { Affection: 3, Énergie: 5, Intelligence: 5, Entretien: 2 },
+      desc: "Hybride Asian Leopard Cat × domestique. Pelage marbré unique.",
+      fun: "Attiré par l'eau, peut rejoindre son propriétaire sous la douche.",
+      sante: "Myopathie spécifique. Interdit en certains pays.",
+      ideal: "Propriétaires actifs, jardins sécurisés."
+    },
+    {
+      id: 'ragdoll', emoji: '🐈', breed: 'Ragdoll', origin: 'Californie, USA',
+      tags: ['calm', 'social', 'gentle'],
+      traits: { Affection: 5, Énergie: 2, Intelligence: 3, Entretien: 3 },
+      desc: "Se détend complètement dans les bras comme une poupée de chiffon.",
+      fun: "Maturité complète à 4 ans. Certains dépassent 10 kg.",
+      sante: "Cardiomyopathie hypertrophique fréquente.",
+      ideal: "Appartements, familles calmes, personnes âgées."
+    },
+    {
+      id: 'abyssin', emoji: '🦁', breed: 'Abyssin', origin: 'Éthiopie / RU',
+      tags: ['playful', 'independent', 'vocal'],
+      traits: { Affection: 4, Énergie: 5, Intelligence: 5, Entretien: 2 },
+      desc: "Pelage ticked — chaque poil comporte plusieurs bandes de couleur.",
+      fun: "Possible descendant des chats vénérés en Égypte ancienne.",
+      sante: "Amyloïdose rénale, atrophie rétinienne.",
+      ideal: "Propriétaires actifs, maisons avec hauteurs."
+    },
+    {
+      id: 'british', emoji: '😺', breed: 'British Shorthair', origin: 'Royaume-Uni',
+      tags: ['calm', 'independent', 'gentle'],
+      traits: { Affection: 3, Énergie: 2, Intelligence: 3, Entretien: 2 },
+      desc: "Structure ronde, joues charnues, yeux cuivrés. Flegme britannique.",
+      fun: "Inspiration du Cheshire Cat de Lewis Carroll.",
+      sante: "Cardiomyopathie, groupe sanguin B rare.",
+      ideal: "Appartements, propriétaires occupés."
+    },
+    {
+      id: 'sphynx', emoji: '🙀', breed: 'Sphynx', origin: 'Canada',
+      tags: ['social', 'vocal', 'playful'],
+      traits: { Affection: 5, Énergie: 4, Intelligence: 4, Entretien: 4 },
+      desc: "Mutation naturelle à Toronto en 1966. Fine couche de duvet sur peau de chamois.",
+      fun: "Sa peau est environ 4°C plus chaude que les autres chats.",
+      sante: "Sensibilité aux UV, bains réguliers indispensables.",
+      ideal: "Intérieurs tempérés, propriétaires attentionnés."
+    },
+    {
+      id: 'norwegian', emoji: '🐾', breed: 'Norwegian Forest Cat', origin: 'Norvège',
+      tags: ['calm', 'gentle', 'independent'],
+      traits: { Affection: 4, Énergie: 3, Intelligence: 4, Entretien: 4 },
+      desc: "Le Skogkatt des Vikings. Double fourrure imperméable.",
+      fun: "Tire le char de la déesse Freyja dans la mythologie nordique.",
+      sante: "Glycogénose type IV — test génétique recommandé.",
+      ideal: "Maisons avec extérieur, environnements froids."
+    },
+    {
+      id: 'scottish', emoji: '😿', breed: 'Scottish Fold', origin: 'Écosse',
+      tags: ['calm', 'social', 'gentle'],
+      traits: { Affection: 5, Énergie: 2, Intelligence: 4, Entretien: 3 },
+      desc: "Mutation du cartilage des oreilles, aspect replié. Découvert en 1961.",
+      fun: "Popularisé mondialement par les chats de Taylor Swift.",
+      sante: "Ostéochondrodysplasie — douleurs articulaires chroniques.",
+      ideal: "Intérieurs calmes, présence humaine constante."
+    },
+    {
+      id: 'savannah', emoji: '🐅', breed: 'Savannah', origin: 'États-Unis',
+      tags: ['playful', 'vocal', 'independent'],
+      traits: { Affection: 3, Énergie: 5, Intelligence: 5, Entretien: 1 },
+      desc: "Hybride Serval africain × domestique. Jusqu'à 15 kg pour les F1.",
+      fun: "Peut sauter jusqu'à 2,5 mètres en hauteur.",
+      sante: "Régime spécifique pour premières générations.",
+      ideal: "Propriétaires expérimentés, grands espaces."
+    },
+    {
+      id: 'birman', emoji: '😸', breed: 'Sacré de Birmanie', origin: 'Birmanie / France',
+      tags: ['calm', 'social', 'gentle'],
+      traits: { Affection: 5, Énergie: 3, Intelligence: 4, Entretien: 3 },
+      desc: "Robe colorpoint et gants blancs légendaires.",
+      fun: "Tous les Birmans actuels descendent d'un couple reconstitué après 1945.",
+      sante: "Cardiomyopathie, neuropathie spinale.",
+      ideal: "Familles calmes, jardins sécurisés."
+    },
+  ];
+ 
+  /* -------------------------------------------------------
+     QUIZ — Pour modifier : changez q (question), opts (réponses),
+     ans (index 0-3 de la bonne réponse), exp (explication)
+  ------------------------------------------------------- */
+  const questions = [
+    { q: "Quelle race peut atteindre 9 kg et possède une fourrure triple épaisseur ?", opts: ["Persan", "Maine Coon", "Ragdoll", "Norwegian Forest Cat"], ans: 1, exp: "Le Maine Coon est l'une des plus grandes races domestiques, originaire du Maine aux États-Unis." },
+    { q: "Quelle race a été créée par croisement avec le Serval africain ?", opts: ["Bengal", "Savannah", "Abyssin", "Sphynx"], ans: 1, exp: "Le Savannah est un hybride entre le Serval africain et un chat domestique." },
+    { q: "À quelle fréquence ronronne un chat ?", opts: ["8 Hz", "26 Hz", "60 Hz", "100 Hz"], ans: 1, exp: "26 Hz est la fréquence typique. Ces vibrations auraient des propriétés thérapeutiques." },
+    { q: "Quelle race a inspiré le Cheshire Cat de Lewis Carroll ?", opts: ["Persan", "Scottish Fold", "British Shorthair", "Siamois"], ans: 2, exp: "Le British Shorthair tabby était très populaire dans l'Angleterre victorienne." },
+    { q: "De quelle couleur sont les yeux du British Shorthair ?", opts: ["Verts", "Bleus", "Cuivrés", "Ambre"], ans: 2, exp: "Les yeux cuivrés sont l'une des caractéristiques les plus distinctives de la race." },
+    { q: "Quelle race est apparue par mutation naturelle à Toronto en 1966 ?", opts: ["Bengal", "Ragdoll", "Scottish Fold", "Sphynx"], ans: 3, exp: "Le Sphynx est né d'une mutation spontanée affectant la pousse du poil." },
+    { q: "À quelle vitesse de pointe peut courir un chat domestique ?", opts: ["30 km/h", "48 km/h", "65 km/h", "22 km/h"], ans: 1, exp: "48 km/h sur courte distance — plus rapide qu'Usain Bolt !" },
+    { q: "Quelle race figure dans la mythologie nordique comme animal de la déesse Freyja ?", opts: ["Abyssin", "Birman", "Norwegian Forest Cat", "Persan"], ans: 2, exp: "Le Skogkatt (Norwegian Forest Cat) tire le char de la déesse Freyja." },
+  ];
+ 
+  /* -------------------------------------------------------
+     MOTEUR DE RENDU — ne pas modifier
+  ------------------------------------------------------- */
+  const tagLabels = { calm: 'Calme', playful: 'Joueur', social: 'Social', independent: 'Indépendant', vocal: 'Vocal', gentle: 'Doux' };
+  let activeFilter = 'all';
+ 
+  function renderCards(list) {
+    const g = document.getElementById('catGrid');
+    const nr = document.getElementById('noResults');
+    g.innerHTML = '';
+    document.getElementById('visibleCount').textContent = list.length + ' race' + (list.length > 1 ? 's' : '');
+    document.getElementById('cnt').textContent = list.length;
+    if (!list.length) { nr.style.display = 'block'; return; }
+    nr.style.display = 'none';
+    list.forEach(c => {
+      const d = document.createElement('div');
+      d.className = 'cat-card'; d.id = 'card-' + c.id;
+      const tagHtml = c.tags.map(t => `<span class="tag tag-${t}">${tagLabels[t] || t}</span>`).join('');
+      const traitHtml = Object.entries(c.traits).map(([k, v]) =>
+        `<div class="trait"><div class="trait-name">${k}</div><div class="trait-bar"><div class="trait-fill" style="width:${v * 20}%"></div></div></div>`
+      ).join('');
+      d.innerHTML = `
+        <div class="card-top">
+          <span class="card-emoji">${c.emoji}</span>
+          <div class="card-breed">${c.breed}</div>
+          <div class="card-origin">${c.origin}</div>
+          <div class="tags">${tagHtml}</div>
+          <div class="traits">${traitHtml}</div>
+          <button class="close-btn" onclick="collapse('${c.id}', event)">✕ Réduire</button>
+        </div>
+        <div class="card-expand">
+          <div class="expand-section"><h4>Description</h4><p>${c.desc}</p></div>
+          <div class="expand-section"><h4>Le saviez-vous ?</h4><p>${c.fun}</p></div>
+          <div class="expand-section"><h4>Santé & Idéal pour</h4><p>${c.sante}</p><p style="margin-top:8px">${c.ideal}</p></div>
+        </div>`;
+      d.addEventListener('click', e => { if (!e.target.closest('.close-btn')) expand(c.id); });
+      g.appendChild(d);
+    });
+  }
+ 
+  function expand(id) {
+    const el = document.getElementById('card-' + id); if (!el) return;
+    const was = el.classList.contains('expanded');
+    document.querySelectorAll('.cat-card.expanded').forEach(c => c.classList.remove('expanded'));
+    if (!was) { el.classList.add('expanded'); el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+  }
+ 
+  function collapse(id, e) {
+    e.stopPropagation();
+    const el = document.getElementById('card-' + id); if (el) el.classList.remove('expanded');
+  }
+ 
+  function filterCats() {
+    const q = document.getElementById('mainSearch').value.toLowerCase();
+    renderCards(cats.filter(c => {
+      const mQ = !q || c.breed.toLowerCase().includes(q) || c.origin.toLowerCase().includes(q) || c.tags.some(t => t.includes(q));
+      const mF = activeFilter === 'all' || c.tags.includes(activeFilter);
+      return mQ && mF;
+    }));
+  }
+ 
+  function setFilter(f, btn) {
+    activeFilter = f;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    filterCats();
+  }
+ 
+  // COMPARATEUR
+  function populateCompare() {
+    ['cmpA', 'cmpB'].forEach((id, i) => {
+      const sel = document.getElementById(id);
+      cats.forEach((c, j) => {
+        const o = document.createElement('option');
+        o.value = c.id; o.textContent = c.breed;
+        if (j === i) o.selected = true;
+        sel.appendChild(o);
+      });
+    });
+    renderCompare();
+  }
+ 
+  function renderCompare() {
+    ['A', 'B'].forEach(side => {
+      const id = document.getElementById('cmp' + side).value;
+      const c = cats.find(x => x.id === id); if (!c) return;
+      document.getElementById('cmp' + side + 'Content').innerHTML =
+        `<div class="compare-name">${c.emoji} ${c.breed}</div>
+         <div class="compare-origin">${c.origin}</div>` +
+        Object.entries(c.traits).map(([k, v]) =>
+          `<div class="cmp-trait">
+            <div class="cmp-label"><span>${k}</span><span>${v}/5</span></div>
+            <div class="cmp-bar"><div class="cmp-fill" style="width:${v * 20}%"></div></div>
+          </div>`
+        ).join('');
+    });
+  }
+ 
+  // QUIZ
+  let qIdx = 0, score = 0, answered = false;
+ 
+  function loadQuestion() {
+    const q = questions[qIdx];
+    document.getElementById('quizQ').textContent = q.q;
+    document.getElementById('quizResult').style.display = 'none';
+    document.getElementById('quizNext').style.display = 'none';
+    answered = false;
+    const opts = document.getElementById('quizOpts');
+    opts.innerHTML = '';
+    q.opts.forEach((o, i) => {
+      const b = document.createElement('button');
+      b.className = 'quiz-opt'; b.textContent = o;
+      b.onclick = () => answer(i);
+      opts.appendChild(b);
+    });
+    document.getElementById('quizScore').textContent = score + ' / ' + qIdx;
+  }
+ 
+  function answer(i) {
+    if (answered) return; answered = true;
+    const q = questions[qIdx];
+    const btns = document.querySelectorAll('.quiz-opt');
+    btns[i].classList.add(i === q.ans ? 'correct' : 'wrong');
+    btns[q.ans].classList.add('correct');
+    if (i === q.ans) score++;
+    document.getElementById('quizResult').textContent = q.exp;
+    document.getElementById('quizResult').style.display = 'block';
+    document.getElementById('quizNext').style.display = 'block';
+    document.getElementById('quizScore').textContent = score + ' / ' + (qIdx + 1);
+  }
+ 
+  function nextQuestion() { qIdx = (qIdx + 1) % questions.length; loadQuestion(); }
+ 
+  // BACK TO TOP
+  window.addEventListener('scroll', () => {
+    document.getElementById('btt').classList.toggle('visible', window.scrollY > 400);
+  }, { passive: true });
+ 
+  // INIT
+  renderCards(cats);
+  populateCompare();
+  loadQuestion();
+ 
+</script>
+</body>
+</html>
